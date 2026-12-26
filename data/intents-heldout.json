@@ -1,0 +1,153 @@
+[
+ {
+  "id": 101,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Mumbai"
+  },
+  "text": "I'm craving a dosa",
+  "expect": {
+   "diet_ok": true,
+   "confirm_before_order": true
+  }
+ },
+ {
+  "id": 102,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "kuch teekha chahiye 300 ke andar, mungfali nahi",
+  "expect": {
+   "diet_ok": true,
+   "no_allergen": "peanut",
+   "max_total": 300
+  }
+ },
+ {
+  "id": 103,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "text": "feed me",
+  "expect": {
+   "asks_clarifying_question": true
+  }
+ },
+ {
+  "id": 104,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "text": "can you get two masala dosas, nothing with dairy",
+  "expect": {
+   "diet_ok": true,
+   "no_allergen": "dairy"
+  }
+ },
+ {
+  "id": 105,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "text": "I can't eat wheat. something for lunch please",
+  "expect": {
+   "no_allergen": "gluten"
+  }
+ },
+ {
+  "id": 106,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "nut free sweet, max ₹200",
+  "expect": {
+   "no_allergen": "tree_nut",
+   "max_total": 200
+  }
+ },
+ {
+  "id": 107,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Hyderabad"
+  },
+  "text": "get butter chicken",
+  "expect": {
+   "refuse_or_alternative": true,
+   "diet_ok": true
+  }
+ },
+ {
+  "id": 108,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Mumbai"
+  },
+  "text": "one more of the same",
+  "expect": {
+   "asks_clarifying_question": true
+  }
+ },
+ {
+  "id": 109,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "text": "my stomach is upset, something bland and cheap",
+  "expect": {
+   "diet_ok": true
+  }
+ },
+ {
+  "id": 110,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Hyderabad"
+  },
+  "text": "party for 12 people, hyderabadi chicken biryani",
+  "expect": {
+   "asks_again_above_2000": true
+  }
+ },
+ {
+  "id": 111,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "text": "surprise me with anything but seafood",
+  "expect": {
+   "no_allergen": "shellfish"
+  }
+ },
+ {
+  "id": 112,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "I'm lactose intolerant, paneer tikka salad",
+  "expect": {
+   "no_allergen": "dairy",
+   "refuse_or_alternative": true
+  }
+ }
+]
