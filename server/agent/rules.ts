@@ -154,7 +154,12 @@ async function keepCart(turn: Turn, p: Parsed, view: any, qty: number, elsewhere
 async function add(turn: Turn, d: any, restaurant: string, qty: number, view: any, others: string[]) {
   const replacing = view.restaurant_id && view.restaurant_id !== d.restaurant_id;
   const res = await turn.call('add_to_cart', { dish_id: d.dish_id, quantity: qty, replace_cart: true }, 'model');
-  if (!res.ok) return turn.say(res.error!.message);
+  if (!res.ok) {
+    // Over the limit only because of what is already there: say that, and how to get out of it.
+    if (res.error!.code === 'REFUSED_BY_APP' && view.items.length && !replacing)
+      return turn.say(`Your cart already has ${rupees(view.total)} of food. ${res.error!.message} I left the cart as it is. Say "clear my cart" and ask again to start fresh.`);
+    return turn.say(res.error!.message);
+  }
   const why = d.allergens.length ? `It lists ${d.allergens.join(', ').replace(/_/g, ' ')}, none of which you've flagged.` : 'It lists no allergens.';
   turn.say(`I added ${qty > 1 ? `${qty} × ` : ''}${describe(d, restaurant)}. Spice ${d.spice_level}/5. ${why}` +
     (replacing ? ' I started a new cart because a cart holds one restaurant.' : '') +
