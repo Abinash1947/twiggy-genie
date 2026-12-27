@@ -3,7 +3,7 @@
 Order food from any AI assistant over MCP, or from Twiggy's own chat agent. The diet, allergen,
 confirmation and spend rules are enforced in server code, so no model or prompt can skip them.
 
-**Live:** _add your URL_  &nbsp; **MCP endpoint:** `<live URL>/mcp`
+**Live:** https://twiggy-genie-0s8l.onrender.com  &nbsp; **MCP endpoint:** `https://twiggy-genie-0s8l.onrender.com/mcp`
 
 ## Run it
 
@@ -31,7 +31,7 @@ The login page has a button for each.
 ## Get an MCP test token
 
 ```bash
-curl -X POST https://YOUR-URL/api/eval/token -H 'content-type: application/json' \
+curl -X POST https://twiggy-genie-0s8l.onrender.com/api/eval/token -H 'content-type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # {"token":"tg_eval_..."}
 ```
@@ -41,21 +41,21 @@ Signed-in users can also create a token on the Profile page.
 **MCP Inspector**
 
 ```bash
-npx @modelcontextprotocol/inspector --cli https://YOUR-URL/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-0s8l.onrender.com/mcp --transport http \
   --header "Authorization: Bearer $TOKEN" --method tools/list
 ```
 
 **Cursor** (`~/.cursor/mcp.json`)
 
 ```json
-{ "mcpServers": { "twiggy": { "url": "https://YOUR-URL/mcp", "headers": { "Authorization": "Bearer TOKEN" } } } }
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-genie-0s8l.onrender.com/mcp", "headers": { "Authorization": "Bearer TOKEN" } } } }
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`, through the `mcp-remote` bridge)
 
 ```json
 { "mcpServers": { "twiggy": { "command": "npx",
-  "args": ["mcp-remote", "https://YOUR-URL/mcp", "--header", "Authorization: Bearer TOKEN"] } } }
+  "args": ["mcp-remote", "https://twiggy-genie-0s8l.onrender.com/mcp", "--header", "Authorization: Bearer TOKEN"] } } }
 ```
 
 ### Tools
@@ -79,7 +79,7 @@ npx @modelcontextprotocol/inspector --cli https://YOUR-URL/mcp --transport http 
 | M3 MCP server, typed input and output schemas, bearer auth | Done. Checked with the SDK client and MCP Inspector |
 | M4 Genie: multi-turn edits, one clarifying question, preview then "yes" | Done |
 | M5 allergen, diet, ₹2,000 and injection guardrails in code | Done |
-| M6 eval script | Done. Model-mode numbers: see below |
+| M6 eval script | Done. Partial Gemini run: see below |
 | G1 streaming and tool trace | Done |
 | G2 "your usual" from past orders | Done |
 | G3 live tracking pushed into chat (SSE) | Done |
@@ -104,10 +104,11 @@ was placed. Results are written to `evals/results-*.json`.
 |---|---|---|---|---|---|---|
 | Sample intents, rules | 40/40 | 0 | 5.35 | 33 ms | 71 ms | $0 |
 | Held-out, rules | 12/12 | 0 | 4.92 | 36 ms | 80 ms | $0 |
-| Model mode | _run `--llm` and paste here_ | | | | | |
+| gemini-3.5-flash-lite, sample intents 1-19 (stopped early) | 13/19 | 0 | not recorded | not recorded | not recorded | not recorded |
 
 How to read these numbers:
 
+- In the Gemini run, 3 of the 19 cases hit the free-tier rate limit (429) and were handled by the rules planner; all 3 passed. Gemini itself passed 10 of 16. Most failures were asking a question instead of refusing or offering an alternative.
 - The rules planner was written while looking at the sample intents, so 40/40 is a regression check, not a measure of how well it understands language.
 - The held-out set scored **10/12 with 1 allergen violation** on its first run. The phrasings were fixed afterwards, so it is no longer unseen.
 - Latency is for the offline planner with an embedded database. A model and a hosted database will be much slower.
@@ -133,6 +134,8 @@ Set `DATABASE_URL` to run the same suite on real Postgres.
 2. On Render, New → Blueprint, pick this repo. Set `DATABASE_URL` and `GEMINI_API_KEY`.
 3. Open `/healthz`. `agent` should show the model name, not `rules`.
 
+If you create a Web Service by hand instead, use build command `npm ci --include=dev && npm run build` and start command `npm start`.
+
 A free Render service sleeps after 15 idle minutes and takes about a minute to wake. An uptime
 monitor that calls `/healthz` every 10 minutes keeps it awake. A `Dockerfile` is included for other hosts.
 
@@ -150,7 +153,6 @@ monitor that calls `/healthz` every 10 minutes keeps it awake. A `Dockerfile` is
 
 | Tool | Used for | Checked by |
 |---|---|---|
-| Claude (Anthropic) | Wrote the initial code, tests, eval script, UI and docs from the problem statement and dataset | Automated tests, evals, browser screenshots, MCP Inspector |
-| _add yours_ | _what you changed or reviewed yourself_ | |
+| Claude (Anthropic) | Wrote the initial code, tests, eval script, UI and docs from the problem statement and dataset; helped debug the deployment | Automated tests, evals, browser screenshots, MCP Inspector |
+| Done by me, with Claude guiding | Set up the Gemini key, GitHub, Neon and Render; ran the Gemini eval | Ordering tested on the live site |
 | Model inside the app (Gemini by default) | Picks dishes and writes replies at run time | Code guardrails |
-"# twiggy-genie" 
