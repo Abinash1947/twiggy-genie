@@ -153,3 +153,4 @@ monitor that calls `/healthz` every 10 minutes keeps it awake. A `Dockerfile` is
 | Claude (Anthropic) | Wrote the initial code, tests, eval script, UI and docs from the problem statement and dataset | Automated tests, evals, browser screenshots, MCP Inspector |
 | _add yours_ | _what you changed or reviewed yourself_ | |
 | Model inside the app (Gemini by default) | Picks dishes and writes replies at run time | Code guardrails |
+"# twiggy-genie" 
